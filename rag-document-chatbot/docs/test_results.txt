@@ -1,0 +1,67 @@
+# Backend test run - captured 2026-11-27 18:23 UTC
+# Environment: Python 3.13, PostgreSQL 16.15 + pgvector 0.6 (local), tokenizer: approximate (tiktoken BPE file unavailable offline)
+# External services: OpenAI + Supabase Storage replaced by deterministic test doubles (tests/fakes.py); live OpenAI test skipped (no key)
+
+============================= test session starts ==============================
+testpaths: tests
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 54 items
+
+tests/test_documents_api.py::test_successful_pdf_upload PASSED           [  1%]
+tests/test_documents_api.py::test_multiple_uploads_and_search_by_name PASSED [  3%]
+tests/test_documents_api.py::test_rejects_non_pdf_extension PASSED       [  5%]
+tests/test_documents_api.py::test_rejects_fake_pdf_content PASSED        [  7%]
+tests/test_documents_api.py::test_rejects_corrupt_pdf PASSED             [  9%]
+tests/test_documents_api.py::test_rejects_oversized_pdf PASSED           [ 11%]
+tests/test_documents_api.py::test_rejects_empty_file PASSED              [ 12%]
+tests/test_documents_api.py::test_missing_file_field_is_validation_error PASSED [ 14%]
+tests/test_documents_api.py::test_duplicate_upload_rejected_by_hash PASSED [ 16%]
+tests/test_documents_api.py::test_delete_removes_row_chunks_and_storage PASSED [ 18%]
+tests/test_documents_api.py::test_delete_unknown_document_404 PASSED     [ 20%]
+tests/test_documents_api.py::test_failed_document_can_be_reprocessed PASSED [ 22%]
+tests/test_documents_api.py::test_image_only_pdf_fails_with_clear_error PASSED [ 24%]
+tests/test_documents_api.py::test_reprocess_indexed_document_is_idempotent PASSED [ 25%]
+tests/test_documents_api.py::test_health_check PASSED                    [ 27%]
+tests/test_documents_api.py::test_document_detail_and_signed_url PASSED  [ 29%]
+tests/test_documents_api.py::test_stats PASSED                           [ 31%]
+tests/test_infrastructure.py::test_supabase_storage_requests PASSED      [ 33%]
+tests/test_infrastructure.py::test_supabase_storage_errors PASSED        [ 35%]
+tests/test_infrastructure.py::test_rate_limit_returns_429 PASSED         [ 37%]
+tests/test_infrastructure.py::test_cors_allows_only_configured_origin PASSED [ 38%]
+tests/test_infrastructure.py::test_missing_credentials_degrade_gracefully PASSED [ 40%]
+tests/test_live_openai.py::test_live_rag_round_trip SKIPPED (OPENAI_...) [ 42%]
+tests/test_processing.py::test_extracts_text_from_every_page PASSED      [ 44%]
+tests/test_processing.py::test_extraction_error_on_garbage PASSED        [ 46%]
+tests/test_processing.py::test_clean_text_rejoins_hyphenation_and_reflows PASSED [ 48%]
+tests/test_processing.py::test_page_numbers_preserved_with_blank_page PASSED [ 50%]
+tests/test_processing.py::test_chunks_in_db_keep_page_numbers PASSED     [ 51%]
+tests/test_processing.py::test_chunk_size_overlap_and_metadata PASSED    [ 53%]
+tests/test_processing.py::test_chunks_never_span_pages PASSED            [ 55%]
+tests/test_processing.py::test_overlap_must_be_smaller_than_size PASSED  [ 57%]
+tests/test_processing.py::test_embeddings_generated_in_batches_with_correct_dimension PASSED [ 59%]
+tests/test_processing.py::test_identical_content_reuses_embeddings PASSED [ 61%]
+tests/test_processing.py::test_openai_embedder_batches PASSED            [ 62%]
+tests/test_processing.py::test_openai_embedder_retries_transient_errors PASSED [ 64%]
+tests/test_processing.py::test_vectors_stored_in_pgvector_and_match_embedder PASSED [ 66%]
+tests/test_rag.py::test_similarity_search_ranks_relevant_chunk_first PASSED [ 68%]
+tests/test_rag.py::test_top_k_and_threshold_respected PASSED             [ 70%]
+tests/test_rag.py::test_document_filter_restricts_retrieval PASSED       [ 72%]
+tests/test_rag.py::test_unindexed_documents_are_not_searched PASSED      [ 74%]
+tests/test_rag.py::test_answer_comes_from_retrieved_context PASSED       [ 75%]
+tests/test_rag.py::test_streaming_endpoint_emits_tokens_and_final_message PASSED [ 77%]
+tests/test_rag.py::test_conversation_history_persisted_and_cleared PASSED [ 79%]
+tests/test_rag.py::test_chat_validation PASSED                           [ 81%]
+tests/test_rag.py::test_retrieval_spans_multiple_documents PASSED        [ 83%]
+tests/test_rag.py::test_answers_drawn_from_different_documents PASSED    [ 85%]
+tests/test_rag.py::test_unknown_question_returns_fallback_without_calling_llm PASSED [ 87%]
+tests/test_rag.py::test_llm_fallback_strips_sources PASSED               [ 88%]
+tests/test_rag.py::test_no_documents_at_all PASSED                       [ 90%]
+tests/test_rag.py::test_citations_point_to_correct_document_and_page PASSED [ 92%]
+tests/test_rag.py::test_hallucinated_citations_are_removed PASSED        [ 94%]
+tests/test_rag.py::test_uncited_answer_attributed_only_to_retrieved_chunks PASSED [ 96%]
+tests/test_rag.py::test_hallucinated_marker_from_llm_end_to_end PASSED   [ 98%]
+tests/test_rag.py::test_context_window_budget PASSED                     [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_live_openai.py:34: OPENAI_API_KEY not set
+======================== 53 passed, 1 skipped in 4.17s =========================

@@ -1,0 +1,14 @@
+# Runtime
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.13.5
+pydantic-settings==2.16.3
+python-multipart==0.0.32
+psycopg[binary,pool]==3.3.9
+psycopg-pool==3.3.3
+pgvector==0.5.1
+numpy==2.5.3
+pymupdf==2.2
+tiktoken==0.14.0
+openai==3.60.0
+httpx==0.29.0
