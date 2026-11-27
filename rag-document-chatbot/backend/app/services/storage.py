@@ -31,11 +31,10 @@ class SupabaseStorage:
             raise ServiceNotConfigured("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY must be set")
         self.base = supabase_url.rstrip("/") + "/storage/v1"
         self.bucket = bucket
-        headers = {"apikey": service_key}
-        # Legacy service_role keys are JWTs and must also be sent as a Bearer token.
-        # New-style secret keys (sb_secret_...) are accepted via the apikey header.
-        if service_key.startswith("eyJ"):
-            headers["Authorization"] = f"Bearer {service_key}"
+        service_key = service_key.strip()
+        # Storage requires an Authorization header; the gateway also reads `apikey`.
+        # Works for legacy service_role JWTs and new sb_secret_ keys.
+        headers = {"apikey": service_key, "Authorization": f"Bearer {service_key}"}
         self._client = httpx.Client(headers=headers, timeout=timeout)
 
     def _obj(self, path: str) -> str:
