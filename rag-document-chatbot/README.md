@@ -6,9 +6,10 @@ DocuMind AI is a full Retrieval-Augmented Generation (RAG) application. PDFs are
 
 | | |
 |---|---|
-| **Live app (Vercel)** | `https://<your-app>.vercel.app` ← *fill in after deploying* |
-| **API (Railway)** | `https://<your-api>.up.railway.app` · Swagger: `/docs` |
-| **Repository** | `https://github.com/<you>/rag-document-chatbot` |
+| **Live app (Vercel)** | https://rag-document-chatbot-mu.vercel.app |
+| **API (Railway)** | https://rag-document-chatbot-production-1ae8cc17.up.railway.app · Swagger: [/docs](https://rag-document-chatbot-production-1ae8cc17.up.railway.app/docs) · Health: [/api/health](https://rag-document-chatbot-production-1ae8cc17.up.railway.app/api/health) |
+| **Repository** | https://github.com/kaunainfatma02/rag-document-chatbot |
+| **Production LLM** | Google Gemini via its OpenAI-compatible API (`gemini-3.1-flash-lite` + `gemini-embedding-001`, 1536-d), free tier. OpenAI is supported by changing env vars only. |
 
 ---
 
